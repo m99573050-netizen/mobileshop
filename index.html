@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOBILE SHOP</title>
+<style>
+:root{--bg:#f5f5f7;--fg:#1d1d1f;--card:#fff;--mut:#6e6e73;--ac:#0071e3;--bd:#e2e2e7;--sh:0 6px 24px rgba(0,0,0,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme=light]){color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0b0e;--fg:#f5f5f7;--card:#18181c;--mut:#a1a1a6;--bd:#2c2c31;--sh:0 6px 24px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b0b0e;--fg:#f5f5f7;--card:#18181c;--mut:#a1a1a6;--bd:#2c2c31;--sh:0 6px 24px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nv{max-width:1320px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px;background:linear-gradient(90deg,#0071e3,#6a5cff);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.mn{display:flex;gap:2px;flex:1;justify-content:center}
+.mn button{padding:7px 11px;border-radius:20px;color:var(--mut);white-space:nowrap}
+.mn button:hover,.mn button.on{background:var(--bd);color:var(--fg)}
+.ic{display:flex;gap:6px;align-items:center}
+.ic>button,.ic select,.ic input{height:36px;min-width:36px;border-radius:18px;background:var(--bd);border:0;padding:0 10px;position:relative}
+.ic input{width:150px;background:var(--bg);border:1px solid var(--bd)}
+.bd{position:absolute;top:-4px;right:-4px;background:#e53935;color:#fff;border-radius:9px;font-size:11px;padding:0 5px;line-height:16px}
+.hb{display:none}
+.hero{max-width:1320px;margin:18px auto;padding:0 18px}
+.hr{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;border-radius:28px;padding:36px;background:linear-gradient(135deg,#0a1a3a,#0071e3 60%,#6a5cff);color:#fff;overflow:hidden}
+.hr h1{font-size:clamp(26px,4vw,44px);line-height:1.15;margin:8px 0}.hr p{opacity:.85;margin-bottom:20px}
+.btn{padding:10px 20px;border-radius:22px;background:var(--ac);color:#fff;font-weight:600;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.w{background:#fff;color:#0a1a3a}.btn.o{background:var(--bd);color:var(--fg)}.btn[disabled]{opacity:.4;pointer-events:none}
+.cr{position:relative;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.1)}
+.tk{display:flex;transition:transform .6s}.tk>div{min-width:100%;padding:14px;text-align:center}.tk svg{height:230px;width:100%}
+.ar{position:absolute;top:45%;background:rgba(0,0,0,.35);color:#fff;border-radius:50%;width:32px;height:32px}.ar.l{left:8px}.ar.r{right:8px}
+.dt{display:flex;gap:6px;justify-content:center;padding:6px}.dt i{width:8px;height:8px;border-radius:4px;background:#fff6;cursor:pointer}.dt i.on{background:#fff;width:20px}
+main{max-width:1320px;margin:auto;padding:10px 18px 40px}
+.sh{display:flex;justify-content:space-between;align-items:end;margin:30px 0 14px}.sh h2{font-size:24px}.sh a{color:var(--ac);cursor:pointer}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+.cd{background:var(--card);border-radius:20px;padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px;transition:.25s;position:relative}
+.cd:hover{transform:translateY(-4px)}
+.im{overflow:hidden;border-radius:14px;background:linear-gradient(160deg,var(--bg),var(--bd));aspect-ratio:5/4}
+.im svg{width:100%;height:100%;transition:transform .5s}.cd:hover .im svg,.im:hover svg{transform:scale(1.12)}
+.cd h3{font-size:16px;line-height:1.25}.br{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.sp{color:var(--mut);font-size:12.5px}.pr{font-size:20px;font-weight:700}.pr s{font-size:13px;color:var(--mut);font-weight:400;margin-left:6px}
+.pr em{font-style:normal;font-size:12px;background:#e53935;color:#fff;border-radius:8px;padding:1px 6px;margin-left:6px}
+.sw{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.sw b{width:20px;height:20px;border-radius:50%;border:1px solid #8886;cursor:pointer;position:relative}
+.sw b.on{outline:2px solid var(--ac);outline-offset:2px}.sw b.x::after{content:"";position:absolute;inset:50% -2px auto;border-top:2px solid #e53935;transform:rotate(-45deg)}
+.nc{color:#e53935;font-size:12.5px;min-height:18px}
+.ac{display:flex;gap:6px;margin-top:auto}.ac .btn{flex:1;padding:8px 6px;font-size:13px}
+.hz{position:absolute;top:12px;right:12px;z-index:2;width:32px;height:32px;border-radius:50%;background:var(--card);box-shadow:var(--sh);color:#999}.hz.on{color:#e53935}
+.bs{display:flex;gap:10px;flex-wrap:wrap}.bs button{padding:12px 20px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-weight:700}.bs button:hover{color:var(--ac)}
+.tb{display:flex;gap:8px;margin:14px 0}.tb button{padding:8px 16px;border-radius:18px;background:var(--bd)}.tb button.on{background:var(--ac);color:#fff}
+#md{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}#md.on{display:flex}
+.bx{background:var(--card);border-radius:24px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px;position:relative}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:18px}.bx table{width:100%;border-collapse:collapse;font-size:14px}.bx td{padding:5px 0;border-bottom:1px solid var(--bd)}.bx td:first-child{color:var(--mut)}
+.cl{position:absolute;top:10px;right:14px;font-size:22px}
+.fm input{width:100%;padding:10px 12px;margin:6px 0;border-radius:12px;border:1px solid var(--bd);background:var(--bg)}
+.ci{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}.ci svg{width:64px;height:52px;border-radius:8px;background:var(--bg)}.ci div{flex:1}
+#ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:10px 20px;border-radius:20px;z-index:60;opacity:0;transition:.3s;pointer-events:none}#ts.on{opacity:1}
+footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(--bd)}
+@media(max-width:980px){.hb{display:block}.mn{position:absolute;top:100%;left:0;right:0;background:var(--card);flex-direction:column;padding:8px;display:none;border-bottom:1px solid var(--bd)}.mn.on{display:flex}.hr{grid-template-columns:1fr;padding:22px}.dg{grid-template-columns:1fr}.ic input{width:100px}.nv{gap:6px;padding:8px 10px}}
+@media(max-width:560px){.ic input{display:none}.ic input.show{display:block;position:absolute;top:100%;left:8px;right:8px;width:auto}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#9b5cff"/></linearGradient></defs></svg>
+<header><div class="nv"><button class="hb" data-a="burger" aria-label="menu">☰</button><div class="logo">MOBILE SHOP</div><nav class="mn" id="mn"></nav><div class="ic" id="ic"></div></div></header>
+<div id="app"></div><footer id="ft"></footer><div id="md"></div><div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),ST=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const CATS=['laptop','pc','phone','tablet','watch','clock','acc'];
+const COL={Black:'#1c1c1e',White:'#f5f5f7',Silver:'#c9ccd1','Space Gray':'#6b6e75',Gold:'#d9b877','Rose Gold':'#e3a79a',Blue:'#3b6fb6',Purple:'#7f5ba8',Red:'#c8342f',Gray:'#8a8d93',Wood:'#8b5a2b'};
+const CC={laptop:['Silver','Space Gray','Black','White','Blue'],pc:['Black','White','Gray','Blue','Red'],phone:['Black','White','Silver','Gold','Blue','Purple'],tablet:['Silver','Space Gray','Blue','Purple','Gold'],watch:['Black','Silver','Gold','Rose Gold','White'],clock:['Black','White','Wood','Silver','Gold'],acc:['Black','White','Silver','Blue']};
+const FL={laptop:['cpu','ram','ssd','gpu','scr'],pc:['cpu','gpu','ram','ssd'],phone:['mem','ram','cam','bat','scr'],tablet:['mem','ram','scr','bat'],watch:['scr','bat'],clock:[],acc:[]};
+const D={laptop:`Apple MacBook Air 13 M3|1099|Apple M3|8GB|256GB|10-core GPU|13.6"
+Apple MacBook Pro 14 M4|1599|Apple M4|16GB|512GB|10-core GPU|14.2"
+ASUS Zenbook 14 OLED|999|Core Ultra 7|16GB|1TB|Intel Arc|14"
+ASUS Vivobook 15|549|Ryzen 5 7530U|8GB|512GB|Radeon|15.6"
+ASUS ROG Strix G16|1799|Core i9-14900HX|32GB|1TB|RTX 4070|16"
+ASUS TUF Gaming A15|899|Ryzen 7 7735HS|16GB|512GB|RTX 4050|15.6"
+Lenovo ThinkPad X1 Carbon|1699|Core Ultra 7|32GB|1TB|Intel Arc|14"
+Lenovo IdeaPad Slim 3|479|Core i5-12450H|8GB|512GB|UHD|15.6"
+Lenovo Legion 5 Pro|1599|Ryzen 7 7745HX|16GB|1TB|RTX 4060|16"
+HP Pavilion 15|649|Core i5-1335U|16GB|512GB|Iris Xe|15.6"
+HP Victus 16|849|Ryzen 5 7640HS|16GB|512GB|RTX 4050|16.1"
+HP Omen 16|1399|Core i7-13700HX|16GB|1TB|RTX 4070|16.1"
+Dell XPS 13|1299|Core Ultra 7|16GB|512GB|Intel Arc|13.4"
+Dell Inspiron 15|599|Core i5-1335U|8GB|512GB|Iris Xe|15.6"
+Dell Latitude 7440|1349|Core i7-1365U|16GB|512GB|Iris Xe|14"
+Acer Aspire 5|529|Core i5-13420H|16GB|512GB|UHD|15.6"
+Acer Nitro V 15|799|Core i5-13420H|16GB|512GB|RTX 4050|15.6"
+Acer Predator Helios 16|1899|Core i9-13900HX|32GB|1TB|RTX 4080|16"
+MSI Katana 15 Gaming|1049|Core i7-13620H|16GB|1TB|RTX 4060|15.6"
+Microsoft Surface Laptop 7|1299|Snapdragon X Elite|16GB|512GB|Adreno|13.8"
+Huawei MateBook D16|749|Core i5-12450H|16GB|512GB|Iris Xe|16"
+Samsung Galaxy Book4 Pro|1399|Core Ultra 7|16GB|512GB|Intel Arc|14"
+Gigabyte AORUS 15|1499|Core i7-13700H|16GB|1TB|RTX 4070|15.6"
+Razer Blade 16|2799|Core i9-14900HX|32GB|2TB|RTX 4080|16"
+Honor MagicBook 14|649|Ryzen 5 7640HS|16GB|512GB|Radeon|14.2"`,
+pc:`Gaming PC Starter|799|Ryzen 5 5600|RTX 4060|16GB|512GB
+Office PC Basic|399|Core i3-12100|UHD 730|8GB|256GB
+Professional Workstation|2999|Ryzen 9 7950X|RTX A4000|64GB|2TB
+RGB Gaming Aurora|1299|Core i5-14600K|RTX 4060 Ti|32GB|1TB
+Budget PC Mini|299|Ryzen 3 4100|Vega|8GB|256GB
+Intel Core i5 PC|549|Core i5-12400|UHD 730|16GB|512GB
+Intel Core i7 PC|999|Core i7-14700|RTX 4060|32GB|1TB
+Intel Core i9 PC|2199|Core i9-14900K|RTX 4080|64GB|2TB
+AMD Ryzen 5 PC|749|Ryzen 5 7600|RX 7600|16GB|512GB
+AMD Ryzen 7 PC|1199|Ryzen 7 7800X3D|RTX 4070|32GB|1TB
+AMD Ryzen 9 PC|1999|Ryzen 9 7900X3D|RTX 4080S|64GB|2TB
+RTX Gaming PC 4090|3499|Core i9-14900KF|RTX 4090|64GB|4TB
+All-in-One Computer 24|899|Core i5-1335U|Iris Xe|16GB|512GB
+Mini PC Nano|349|Intel N100|UHD|8GB|256GB
+Custom PC Builder|1499|Ryzen 7 7700|RTX 4070|32GB|1TB
+Streaming PC|1399|Core i7-14700K|RTX 4070S|32GB|1TB
+Editing PC|1799|Ryzen 9 7900|RTX 4070 Ti|64GB|2TB
+3D Rendering PC|2899|Threadripper 7960X|RTX 4090|128GB|4TB
+Business Desktop|649|Core i5-13500|UHD 770|16GB|512GB
+Professional Creator PC|2399|Core i9-14900K|RTX 4080|64GB|2TB`,
+phone:`Apple iPhone 17 Pro Max|1199|256GB|12GB|48MP|4800mAh|6.9"
+Apple iPhone 17 Pro|1099|256GB|12GB|48MP|4300mAh|6.3"
+Apple iPhone 17|799|256GB|8GB|48MP|3700mAh|6.3"
+Apple iPhone 16 Pro Max|1099|256GB|8GB|48MP|4685mAh|6.9"
+Samsung Galaxy S26 Ultra|1299|256GB|12GB|200MP|5000mAh|6.9"
+Samsung Galaxy S26+|999|256GB|12GB|50MP|4900mAh|6.7"
+Samsung Galaxy S26|799|128GB|12GB|50MP|4300mAh|6.2"
+Samsung Galaxy Z Fold 7|1999|512GB|12GB|200MP|4400mAh|8.0"
+Samsung Galaxy Z Flip 7|1099|256GB|12GB|50MP|4300mAh|6.9"
+Samsung Galaxy A56|449|128GB|8GB|50MP|5000mAh|6.7"
+Xiaomi 17 Ultra|1099|512GB|16GB|50MP|6000mAh|6.8"
+Xiaomi 15T Pro|749|256GB|12GB|50MP|5500mAh|6.8"
+Redmi Note 14 Pro+|399|256GB|8GB|200MP|5110mAh|6.67"
+Redmi 14C|129|128GB|4GB|50MP|5160mAh|6.88"
+POCO F7 Pro|549|256GB|12GB|50MP|6000mAh|6.67"
+POCO X7 Pro|329|256GB|8GB|50MP|6000mAh|6.67"
+Google Pixel 10 Pro XL|1199|256GB|16GB|50MP|5200mAh|6.8"
+Google Pixel 10 Pro|999|256GB|16GB|50MP|4700mAh|6.3"
+Google Pixel 9a|499|128GB|8GB|48MP|5100mAh|6.3"
+Huawei Pura 70 Ultra|1299|512GB|16GB|50MP|5200mAh|6.8"
+Huawei Nova 12|349|256GB|8GB|50MP|4600mAh|6.7"
+Honor Magic7 Pro|999|512GB|12GB|50MP|5270mAh|6.8"
+Honor 200|449|256GB|8GB|50MP|5200mAh|6.7"
+OnePlus 13|899|256GB|12GB|50MP|6000mAh|6.82"
+OnePlus 13R|599|256GB|12GB|50MP|6000mAh|6.78"
+OPPO Find X8 Pro|999|512GB|16GB|50MP|5910mAh|6.78"
+Vivo X200 Pro|999|512GB|16GB|200MP|6000mAh|6.78"
+Realme GT 7 Pro|699|256GB|12GB|50MP|6500mAh|6.78"
+Nothing Phone (3)|799|256GB|12GB|50MP|5500mAh|6.67"
+Motorola Edge 50 Ultra|699|512GB|16GB|50MP|4500mAh|6.7"`,
+tablet:`Apple iPad Pro 13 M4|1299|256GB|8GB|13"|10290mAh
+Apple iPad Pro 11 M4|999|256GB|8GB|11"|8160mAh
+Apple iPad Air 11 M3|599|128GB|8GB|11"|7600mAh
+Apple iPad mini 7|499|128GB|8GB|8.3"|5000mAh
+Samsung Galaxy Tab S10 Ultra|1199|256GB|12GB|14.6"|11200mAh
+Samsung Galaxy Tab S10+|999|256GB|12GB|12.4"|10090mAh
+Samsung Galaxy Tab A9+|219|64GB|4GB|11"|7040mAh
+Xiaomi Pad 7|399|256GB|8GB|11.2"|8850mAh
+Redmi Pad Pro|299|128GB|6GB|12.1"|10000mAh
+Lenovo Tab P12|349|128GB|8GB|12.7"|10200mAh
+Huawei MatePad Pro 13.2|1099|256GB|12GB|13.2"|10100mAh
+Huawei MatePad 11.5|299|128GB|8GB|11.5"|7700mAh
+Honor Pad 9|229|128GB|8GB|12.1"|8300mAh
+OnePlus Pad 2|549|256GB|12GB|12.1"|9510mAh
+Samsung Galaxy Tab S9 FE|449|128GB|6GB|10.9"|8000mAh`,
+watch:`Apple Watch Ultra 2|799|49mm|36h
+Apple Watch Series 10|399|46mm|18h
+Samsung Galaxy Watch 7|299|44mm|40h
+Samsung Galaxy Watch Ultra|649|47mm|60h
+Huawei Watch GT 5 Pro|399|46mm|14d
+Huawei Watch Fit 3|129|1.82"|10d
+Xiaomi Watch S4|199|1.43"|15d
+Redmi Watch 5|99|2.07"|24d
+Garmin Fenix 8|999|1.4"|16d
+Garmin Forerunner 265|449|1.3"|13d
+Amazfit Balance|229|1.5"|14d
+Amazfit GTR 4|179|1.45"|14d
+Classic Analog Watch|149|42mm|3y
+Digital Watch Retro|59|38mm|2y
+Sport Watch Pro|119|1.6"|7d
+Luxury Watch Gold|1499|40mm|Auto
+Smart Watch Active|79|1.7"|7d
+Huawei Watch GT 4|249|46mm|14d
+Amazfit T-Rex 3|279|1.5"|27d
+Garmin Venu 3|449|1.4"|14d`,
+clock:`Wall Clock Classic 40cm|39
+Desk Clock Modern|29
+Digital LED Clock|35
+Electronic Alarm Clock|19
+Wooden Design Clock|59
+Decorative Wall Clock|79
+Minimalist Clock|25
+Large LED Wall Clock|99
+Office Clock Pro|45
+Smart Display Clock|89`,
+acc:`Apple AirPods Pro 3|249
+Samsung Galaxy Buds3 Pro|199
+Anker 65W Fast Charger|39
+Logitech MX Master 3S|99
+Samsung T7 SSD 1TB|109
+Keychron K2 Keyboard|89
+Power Bank 20000mAh|45
+Premium Phone Case|19`};
+const L={};const T=(l,s)=>{L[l]={};s.split('|').forEach(x=>{const i=x.indexOf('=');L[l][x.slice(0,i)]=x.slice(i+1)})};
+T('uz',`home=Bosh sahifa|laptop=Noutbuklar|pc=Kompyuterlar|phone=Telefonlar|tablet=Planshetlar|watch=Soatlar|clock=Katta soatlar|acc=Aksessuarlar|search=Qidirish…|fav=Sevimlilar|cart=Savat|profile=Profil|tag=Texnologiya sizga yaqin!|hero_t=MOBILE SHOP — Kelajak texnologiyalari shu yerda!|hero_s=Eng yaxshi texnikalarni qulay narxlarda xarid qiling!|shop=Xarid qilish|cats=Kategoriyalarni ko‘rish|best=Eng ko‘p sotilgan mahsulotlar|new=Yangi mahsulotlar|sale=Chegirmadagi mahsulotlar|brands=Mashhur brendlar|all=Hammasi|add=Savatga qo‘shish|order=Buyurtma berish|det=Batafsil|nocol=Bu rang hozir mavjud emas|total=Jami|empty=Hozircha bo‘sh|name=Ismingiz|tel=Telefon raqam|addr=Manzil|send=Buyurtmani yuborish|done=Buyurtma qabul qilindi! Tez orada aloqaga chiqamiz.|added=Savatga qo‘shildi|rm=O‘chirish|cpu=Protsessor|ram=RAM|ssd=SSD|gpu=Videokarta|scr=Ekran|mem=Xotira|cam=Kamera|bat=Batareya|board=Ona plata|psu=Quvvat bloki|cool=Sovutish|warr=Kafolat|mo=oy|login=Ro‘yxatdan o‘tish|email=Email|save=Saqlash|out=Chiqish|foot=© 2026 MOBILE SHOP. Barcha huquqlar himoyalangan.|hand=Qo‘l soatlari|big=Devor va stol soatlari|nores=Hech narsa topilmadi|hello=Salom|d_laptop=yuqori unumdorlik, ixcham dizayn va uzoq ishlash vaqti|d_pc=tezlik va ishonchlilik uchun yaratilgan kuchli kompyuter|d_phone=flagman darajadagi kamera, yorqin ekran va kun bo‘yi batareya|d_tablet=ish, o‘qish va o‘yin-kulgi uchun katta va aniq ekran|d_watch=salomatlik, sport va bildirishnomalar uchun aqlli kuzatuv|d_clock=interyeringizni to‘ldiruvchi zamonaviy soat|d_acc=kundalik qurilmalaringiz uchun qulay aksessuar|off=chegirma|mark=Eng ko‘p sotilgan`);
+T('en',`home=Home|laptop=Laptops|pc=Computers|phone=Phones|tablet=Tablets|watch=Watches|clock=Big clocks|acc=Accessories|search=Search…|fav=Favorites|cart=Cart|profile=Profile|tag=Technology close to you!|hero_t=MOBILE SHOP — Future technology is here!|hero_s=Buy the best gadgets at great prices!|shop=Shop now|cats=Browse categories|best=Best sellers|new=New arrivals|sale=On sale|brands=Popular brands|all=View all|add=Add to cart|order=Order now|det=Details|nocol=This color is currently unavailable|total=Total|empty=Nothing here yet|name=Your name|tel=Phone number|addr=Address|send=Place order|done=Order received! We will contact you soon.|added=Added to cart|rm=Remove|cpu=Processor|ram=RAM|ssd=SSD|gpu=Graphics|scr=Display|mem=Storage|cam=Camera|bat=Battery|board=Motherboard|psu=Power supply|cool=Cooling|warr=Warranty|mo=mo.|login=Sign up|email=Email|save=Save|out=Sign out|foot=© 2026 MOBILE SHOP. All rights reserved.|hand=Wrist watches|big=Wall & desk clocks|nores=Nothing found|hello=Hello|d_laptop=high performance, sleek design and long battery life|d_pc=a powerful desktop built for speed and reliability|d_phone=flagship-class camera, bright display and all-day battery|d_tablet=a large crisp display for work, study and fun|d_watch=smart tracking for health, sport and notifications|d_clock=stylish timekeeping that completes your interior|d_acc=a practical accessory for your everyday devices|off=off|mark=Best seller`);
+T('ru',`home=Главная|laptop=Ноутбуки|pc=Компьютеры|phone=Телефоны|tablet=Планшеты|watch=Часы|clock=Большие часы|acc=Аксессуары|search=Поиск…|fav=Избранное|cart=Корзина|profile=Профиль|tag=Технологии рядом с вами!|hero_t=MOBILE SHOP — Технологии будущего здесь!|hero_s=Покупайте лучшую технику по выгодным ценам!|shop=Купить|cats=Смотреть категории|best=Хиты продаж|new=Новинки|sale=Товары со скидкой|brands=Популярные бренды|all=Все|add=В корзину|order=Заказать|det=Подробнее|nocol=Этот цвет сейчас недоступен|total=Итого|empty=Пока пусто|name=Ваше имя|tel=Номер телефона|addr=Адрес|send=Отправить заказ|done=Заказ принят! Мы скоро свяжемся с вами.|added=Добавлено в корзину|rm=Удалить|cpu=Процессор|ram=ОЗУ|ssd=SSD|gpu=Видеокарта|scr=Экран|mem=Память|cam=Камера|bat=Батарея|board=Материнская плата|psu=Блок питания|cool=Охлаждение|warr=Гарантия|mo=мес.|login=Регистрация|email=Email|save=Сохранить|out=Выйти|foot=© 2026 MOBILE SHOP. Все права защищены.|hand=Наручные часы|big=Настенные и настольные часы|nores=Ничего не найдено|hello=Привет|d_laptop=высокая производительность, стильный дизайн и долгая работа от батареи|d_pc=мощный компьютер для скорости и надёжности|d_phone=камера флагманского уровня, яркий экран и батарея на весь день|d_tablet=большой чёткий экран для работы, учёбы и отдыха|d_watch=умный контроль здоровья, спорта и уведомлений|d_clock=стильные часы, дополняющие интерьер|d_acc=удобный аксессуар для ваших устройств|off=скидка|mark=Хит продаж`);
+let lang=ST('lang')||'uz',V='home',Q='',S={},FAV=JSON.parse(ST('fav')||'[]'),CART=JSON.parse(ST('cart')||'[]'),USER=JSON.parse(ST('user')||'null'),ORD=null,SL=0;
+const t=k=>L[lang][k]||k;
+const P=[];let n=0;
+CATS.forEach(c=>D[c].split('\n').forEach(l=>{const a=l.split('|'),id=n++,cs=CC[c],av=cs.filter((_,i)=>!(id%3==0&&i==id%cs.length));P.push({id,c,name:a[0],price:+a[1],s:a.slice(2),av,r:(4+(id*7%10)/10).toFixed(1)})}));
+const fmt=x=>'$'+x.toLocaleString('en-US'),sel=p=>S[p.id]||p.av[0],okc=p=>p.av.includes(sel(p));
+const pri=p=>p.price+(['Gold','Rose Gold','Purple'].includes(sel(p))?Math.round(p.price*.03):0),old=p=>p.id%4==0?Math.round(pri(p)*1.15):0;
+const brand=p=>['pc','clock'].includes(p.c)?t(p.c):p.name.split(' ')[0];
+function img(c,col){const f=COL[col]||'#999',b=`fill="${f}"`,o='<rect x="0" y="0" width="0" height="0"/>';let s='';
+if(c=='laptop')s=`<rect x="30" y="22" width="140" height="92" rx="7" ${b}/><rect x="36" y="28" width="128" height="80" rx="3" fill="#0b1020"/><rect x="40" y="32" width="120" height="72" rx="2" fill="url(#sc)" opacity=".85"/><path d="M12 114h176l-8 10H20z" ${b}/><path d="M12 114h176l-8 10H20z" fill="url(#sh)"/>`;
+else if(c=='pc')s=`<rect x="62" y="12" width="76" height="134" rx="9" ${b}/><rect x="69" y="19" width="62" height="120" rx="5" fill="#0b1020"/><circle cx="100" cy="52" r="17" fill="none" stroke="#4fc3f7" stroke-width="3"/><circle cx="100" cy="98" r="17" fill="none" stroke="#c44dff" stroke-width="3"/><rect x="72" y="126" width="56" height="4" rx="2" fill="#4fc3f7"/>`;
+else if(c=='phone')s=`<rect x="60" y="6" width="80" height="148" rx="16" ${b}/><rect x="68" y="14" width="34" height="34" rx="10" fill="#0006"/><circle cx="78" cy="24" r="6" fill="#111"/><circle cx="92" cy="24" r="6" fill="#111"/><circle cx="85" cy="38" r="6" fill="#111"/><circle cx="85" cy="24" r="2" fill="#7af" opacity=".6"/>`;
+else if(c=='tablet')s=`<rect x="28" y="18" width="144" height="124" rx="12" ${b}/><rect x="35" y="25" width="130" height="110" rx="6" fill="#0b1020"/><rect x="38" y="28" width="124" height="104" rx="4" fill="url(#sc)" opacity=".8"/>`;
+else if(c=='watch')s=`<rect x="78" y="2" width="44" height="46" rx="8" ${b} opacity=".85"/><rect x="78" y="112" width="44" height="46" rx="8" ${b} opacity=".85"/><rect x="64" y="38" width="72" height="84" rx="22" ${b}/><rect x="70" y="44" width="60" height="72" rx="17" fill="#0b1020"/><text x="100" y="88" text-anchor="middle" fill="#fff" font-size="17" font-family="sans-serif">10:09</text>`;
+else if(c=='clock')s=`<circle cx="100" cy="80" r="66" ${b}/><circle cx="100" cy="80" r="55" fill="#fafafa"/><path d="M100 80V42M100 80l24 14" stroke="#222" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="80" r="4" fill="#d33"/>`;
+else s=`<rect x="64" y="52" width="72" height="64" rx="26" ${b}/><rect x="64" y="52" width="72" height="64" rx="26" fill="url(#sh)"/><circle cx="100" cy="84" r="9" fill="#0006"/><circle cx="52" cy="36" r="10" ${b}/>`;
+return `<svg viewBox="0 0 200 160">${c!='acc'&&c!='clock'&&c!='watch'?'':''}<ellipse cx="100" cy="150" rx="62" ry="5" fill="#0003"/>${s}${c=='laptop'||c=='tablet'||c=='phone'||c=='pc'?'':''}${['phone','pc','watch'].includes(c)?'':''}</svg>`}
+function card(p,full){const cs=CC[p.c],o=old(p),sc=sel(p),sp=FL[p.c].map((k,i)=>[k,p.s[i]]);
+if(p.c=='pc'){const tr=p.price<500?0:p.price<1200?1:p.price<2500?2:3;sp.push(['board',['H610','B660','Z790','X670E Pro'][tr]],['psu',['450W','650W Bronze','850W Gold','1000W Platinum'][tr]],['cool',['Stock','Tower air','240mm AIO','360mm AIO'][tr]],['warr',[12,24,36,36][tr]+' '+t('mo')])}
+if(p.c=='laptop'||p.c=='phone'||p.c=='tablet'||p.c=='watch')sp.push(['warr',(p.c=='watch'?12:24)+' '+t('mo')]);
+const sm=sp.slice(0,full?99:3).map(x=>full?`<tr><td>${t(x[0])}</td><td>${x[1]}</td></tr>`:x[1]).join(full?'':' · ');
+return `<div class="${full?'':'cd'}" id="c${p.id}${full?'d':''}"><div class="im" ${full?'':`data-a="det" data-i="${p.id}" style="cursor:pointer"`}>${img(p.c,sc)}</div>
+${full?'':`<button class="hz ${FAV.includes(p.id)?'on':''}" data-a="fav" data-i="${p.id}">♥</button>`}
+<div class="br">${brand(p)} · ★ ${p.r}</div><h3>${p.name}</h3>
+${full?`<p class="sp">${p.name} — ${t('d_'+p.c)}.</p><table>${sm}</table>`:`<div class="sp">${sm}</div>`}
+<div class="sw">${CC[p.c].map(c=>`<b title="${c}" data-a="sw" data-i="${p.id}" data-v="${c}" style="background:${COL[c]}" class="${c==sc?'on':''} ${p.av.includes(c)?'':'x'}"></b>`).join('')}<span class="sp">${sc}</span></div>
+<div class="nc">${okc(p)?'':t('nocol')}</div>
+<div class="pr">${fmt(pri(p))}${o?`<s>${fmt(o)}</s><em>-13%</em>`:''}</div>
+<div class="ac"><button class="btn o" data-a="${full?'x':'det'}" data-i="${p.id}">${full?'✕':t('det')}</button><button class="btn" data-a="add" data-i="${p.id}" ${okc(p)?'':'disabled'}>🛒</button><button class="btn" data-a="ord" data-i="${p.id}" ${okc(p)?'':'disabled'}>${t('order')}</button></div></div>`}
+const grid=l=>l.length?`<div class="g">${l.map(p=>card(p)).join('')}</div>`:`<p class="sp">${t('nores')}</p>`;
+const sec=(h,l,go)=>`<div class="sh"><h2>${h}</h2>${go?`<a data-a="go" data-v="${go}">${t('all')} →</a>`:''}</div>${grid(l)}`;
+const SLIDES=[['laptop','Silver'],['phone','Blue'],['pc','Black'],['watch','Rose Gold'],['tablet','Purple']];
+function home(){const by=c=>P.filter(p=>p.c==c);
+return `<section class="hero"><div class="hr"><div><span style="opacity:.8">${t('tag')}</span><h1>${t('hero_t')}</h1><p>${t('hero_s')}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn w" data-a="go" data-v="phone">${t('shop')}</button><button class="btn" style="background:#ffffff33" data-a="cats">${t('cats')}</button></div></div>
+<div class="cr"><div class="tk" id="tk">${SLIDES.map(s=>`<div>${img(s[0],s[1])}</div>`).join('')}</div><button class="ar l" data-a="sl" data-v="-1">‹</button><button class="ar r" data-a="sl" data-v="1">›</button><div class="dt" id="dt"></div></div></div></section>
+<main>${sec(t('best'),P.filter(p=>+p.r>=4.8).slice(0,8))}${sec(t('new'),P.filter(p=>p.id%6==2).slice(0,8))}${sec(t('sale'),P.filter(p=>p.id%4==0).slice(0,8))}
+<div class="sh"><h2>${t('brands')}</h2></div><div class="bs">${['Apple','Samsung','Xiaomi','ASUS','Lenovo','HP','Dell','Acer','MSI','Huawei','Honor','Google','OnePlus','Garmin'].map(b=>`<button data-a="br" data-v="${b}">${b}</button>`).join('')}</div>
+<div id="cs">${CATS.map(c=>sec(t(c),by(c).slice(0,4),c)).join('')}</div></main>`}
+function view(){const a=$('#app');
+if(V=='home'){a.innerHTML=home();dots()}
+else{let l,h;if(V=='fav'){l=P.filter(p=>FAV.includes(p.id));h=t('fav')}else if(V=='search'){const q=Q.toLowerCase();l=P.filter(p=>(p.name+' '+p.c).toLowerCase().includes(q));h='“'+Q+'”'}else{l=P.filter(p=>p.c==V);h=t(V)}
+const tabs=V=='watch'||V=='clock'?`<div class="tb"><button class="${V=='watch'?'on':''}" data-a="go" data-v="watch">${t('hand')}</button><button class="${V=='clock'?'on':''}" data-a="go" data-v="clock">${t('big')}</button></div>`:'';
+a.innerHTML=`<main><div class="sh"><h2>${h} <span class="sp">(${l.length})</span></h2></div>${tabs}${grid(l)}</main>`}}
+function nav(){const on=c=>V==c||(c=='watch'&&V=='clock')?'on':'';
+$('#mn').innerHTML=['home','laptop','pc','phone','tablet','watch','acc'].map(c=>`<button class="${on(c)}" data-a="go" data-v="${c}">${t(c)}</button>`).join('');
+$('#ic').innerHTML=`<input id="q" placeholder="${t('search')}" value="${Q}"><button data-a="sq" title="${t('search')}">🔍</button><button data-a="go" data-v="fav" title="${t('fav')}">♥${FAV.length?`<span class="bd">${FAV.length}</span>`:''}</button><button data-a="cart" title="${t('cart')}">🛒${CART.length?`<span class="bd">${CART.reduce((s,i)=>s+i.q,0)}</span>`:''}</button><select id="lg" aria-label="lang">${['uz','en','ru'].map(l=>`<option value="${l}" ${l==lang?'selected':''}>${l.toUpperCase()}</option>`).join('')}</select><button data-a="th" title="theme">🌓</button><button data-a="prof" title="${t('profile')}">${USER?USER.n[0].toUpperCase():'👤'}</button>`;
+$('#ft').textContent=t('foot');document.documentElement.lang=lang}
+function dots(){const d=$('#dt');if(!d)return;d.innerHTML=SLIDES.map((_,i)=>`<i data-a="sl" data-v="${i}" data-abs="1" class="${i==SL?'on':''}"></i>`).join('');$('#tk').style.transform=`translateX(-${SL*100}%)`}
+const all=()=>{nav();view()};
+const toast=m=>{const e=$('#ts');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const modal=h=>{const m=$('#md');m.innerHTML=`<div class="bx"><button class="cl" data-a="x">✕</button>${h}</div>`;m.classList.add('on')};
+const closeM=()=>$('#md').classList.remove('on');
+const sv=()=>{ST('fav',JSON.stringify(FAV));ST('cart',JSON.stringify(CART))};
+function cartM(){const it=CART.map(i=>({...i,p:P[i.id]}));const tot=it.reduce((s,i)=>s+(i.p.price+(['Gold','Rose Gold','Purple'].includes(i.c)?Math.round(i.p.price*.03):0))*i.q,0);
+modal(`<h2>🛒 ${t('cart')}</h2>${it.length?it.map((i,k)=>`<div class="ci">${img(i.p.c,i.c).replace('<svg','<svg')}<div><b>${i.p.name}</b><div class="sp">${i.c} × ${i.q}</div></div><button data-a="rm" data-i="${k}" class="btn o">${t('rm')}</button></div>`).join('')+`<p class="pr" style="margin:12px 0">${t('total')}: ${fmt(tot)}</p><button class="btn" data-a="chk">${t('order')}</button>`:`<p class="sp">${t('empty')}</p>`}`)}
+function ordM(){modal(`<h2>${t('order')}</h2><div class="fm"><input id="f1" placeholder="${t('name')}" value="${USER?USER.n:''}"><input id="f2" placeholder="${t('tel')}" inputmode="tel"><input id="f3" placeholder="${t('addr')}"><br><button class="btn" data-a="send" style="margin-top:8px">${t('send')}</button></div>`)}
+function profM(){modal(USER?`<h2>${t('hello')}, ${USER.n}!</h2><p class="sp">${USER.e}</p><br><button class="btn o" data-a="out">${t('out')}</button>`:`<h2>${t('login')}</h2><div class="fm"><input id="u1" placeholder="${t('name')}"><input id="u2" type="email" placeholder="${t('email')}"><button class="btn" data-a="reg" style="margin-top:8px">${t('save')}</button></div>`)}
+function upd(i){const p=P[i];['c'+i,'c'+i+'d'].forEach(id=>{const e=document.getElementById(id);if(e){const full=id.endsWith('d'),h=document.createElement('div');h.innerHTML=card(p,full);e.replaceWith(h.firstElementChild)}})}
+document.addEventListener('click',e=>{if(e.target.id=='md'){closeM();return}
+const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,v=b.dataset.v;
+if(a=='go'){V=v;Q='';all();scrollTo(0,0);$('#mn').classList.remove('on')}
+else if(a=='burger')$('#mn').classList.toggle('on');
+else if(a=='cats'){$('#cs').scrollIntoView()}
+else if(a=='br'){Q=v;V='search';all();scrollTo(0,0)}
+else if(a=='sq'){const q=$('#q');q.classList.toggle('show');q.focus()}
+else if(a=='sw'){S[i]=v;upd(i)}
+else if(a=='fav'){FAV=FAV.includes(i)?FAV.filter(x=>x!=i):[...FAV,i];sv();nav();if(V=='fav')view();else upd(i)}
+else if(a=='add'){const c=sel(P[i]),k=CART.find(x=>x.id==i&&x.c==c);k?k.q++:CART.push({id:i,c,q:1});sv();nav();toast(t('added')+' ✓')}
+else if(a=='ord'){ORD=[{id:i,c:sel(P[i]),q:1}];ordM()}
+else if(a=='det'){modal(`<div class="dg"><div>${img(P[i].c,sel(P[i]))}</div>${card(P[i],1)}</div>`.replace('class="im"','class="im" style="margin-bottom:8px"'));}
+else if(a=='x')closeM();
+else if(a=='sl'){SL=b.dataset.abs?+v:(SL+ +v+SLIDES.length)%SLIDES.length;dots()}
+else if(a=='cart')cartM();
+else if(a=='rm'){CART.splice(i,1);sv();nav();cartM()}
+else if(a=='chk'){ORD=CART.slice();ordM()}
+else if(a=='send'){if(!$('#f1').value.trim()||!$('#f2').value.trim()||!$('#f3').value.trim()){$('#f1').focus();return}
+if(ORD.length>1||(ORD.length==CART.length&&CART.length)){CART=CART.filter(x=>!ORD.includes(x))}sv();closeM();nav();toast(t('done'))}
+else if(a=='th'){const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#0b0b0e';r.dataset.theme=d?'light':'dark';ST('theme',r.dataset.theme)}
+else if(a=='prof')profM();
+else if(a=='reg'){const n=$('#u1').value.trim(),m=$('#u2').value.trim();if(!n||!m)return;USER={n,e:m};ST('user',JSON.stringify(USER));closeM();nav()}
+else if(a=='out'){USER=null;ST('user','null');closeM();nav()}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){Q=e.target.value;V=Q?'search':'home';view()}});
+document.addEventListener('change',e=>{if(e.target.id=='lg'){lang=e.target.value;ST('lang',lang);all()}});
+const th=ST('theme');if(th)document.documentElement.dataset.theme=th;
+setInterval(()=>{if(V=='home'&&$('#tk')&&!$('#md').classList.contains('on')){SL=(SL+1)%SLIDES.length;dots()}},4500);
+all();
+</script></body></html>
